@@ -224,8 +224,8 @@ void SimplePlannerNode::setup() {
               object_interaction_marker_pub_->get_topic_name());
 
   // create a timer for repeatedly invoking a callback to publish messages
-  publish_timer_ = this->create_wall_timer(std::chrono::duration<double>(1.0 / freq_),
-                                           std::bind(&SimplePlannerNode::publishTimerCallback, this));
+  publish_timer_ = this->create_timer(std::chrono::duration<double>(1.0 / freq_),
+                                      std::bind(&SimplePlannerNode::publishTimerCallback, this));
   RCLCPP_INFO(this->get_logger(), "Publishing trajectory at '%f' hz", freq_);
 
   // create subscriber for egoData
