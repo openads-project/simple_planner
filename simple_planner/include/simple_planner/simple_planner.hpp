@@ -346,6 +346,9 @@ class SimplePlannerNode : public rclcpp::Node {
   /**
    * @brief Returns the first conflict between the (time-sampled) ego path and any object trajectory.
    *
+   * The ego box is checked with the lateral safety distance; a positive longitudinal safety distance is applied along
+   * the path (boxes ahead of the ego box), so that it follows curves and does not reach beyond the end of the path.
+   *
    * @param[in] ego_path Time-equidistant ego path candidate.
    * @param[in] object_trajectories Object trajectories to check against.
    * @return The first detected conflict, or std::nullopt if the ego path is conflict-free.

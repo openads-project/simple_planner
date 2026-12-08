@@ -82,8 +82,7 @@ void SimplePlannerNode::publishObjectInteractionMarkers(const std_msgs::msg::Hea
   };
 
   const geometry_msgs::msg::Pose ego_pose = toPose(conflict->ego_box);
-  const OrientedBox2D ego_safety_box =
-      expandBoxWithSafetyMargins(conflict->ego_box, object_longitudinal_safety_distance_, object_lateral_safety_distance_);
+  const OrientedBox2D& ego_safety_box = conflict->ego_safety_box;
   const double ego_length = 2.0 * conflict->ego_box.half_length;
   const double ego_width = 2.0 * conflict->ego_box.half_width;
   make_box_marker("object_interaction_ego_safety_box", 0, toPose(ego_safety_box), 2.0 * ego_safety_box.half_length,
@@ -190,6 +189,49 @@ std::optional<ConflictSample> SimplePlannerNode::firstConflict(const std::vector
     return {buildOrientedBox(position + rotate(ego_center_offset, yaw), yaw, ego_data_.length, ego_data_.width), s};
   };
 
+  // Interpolates the ego bounding box at path coordinate s, clamped to the end of the path (requires two path points).
+  auto ego_box_at_s = [&](double s) {
+    const auto next = std::lower_bound(ego_path.begin() + 1, ego_path.end() - 1, s,
+                                       [](const SimplePathPoint& point, double value) { return point.s < value; });
+    const size_t next_idx = static_cast<size_t>(next - ego_path.begin());
+    const size_t idx = next_idx - 1;
+    const double ds = ego_path[next_idx].s - ego_path[idx].s;
+    const double alpha = ds > 1e-9 ? std::clamp((s - ego_path[idx].s) / ds, 0.0, 1.0) : 1.0;
+    const Eigen::Vector2d position = ego_path[idx].position + alpha * (ego_path[next_idx].position - ego_path[idx].position);
+    Eigen::Vector2d heading = ego_path[next_idx].position - ego_path[idx].position;
+    if (heading.squaredNorm() < 1e-9 && idx > 0) heading = ego_path[idx].position - ego_path[idx - 1].position;
+    const double yaw = heading.squaredNorm() > 1e-9 ? wrap_angle_rad(std::atan2(heading.y(), heading.x())) : 0.0;
+    return buildOrientedBox(position + rotate(ego_center_offset, yaw), yaw, ego_data_.length, ego_data_.width);
+  };
+
+  // Safety boxes of the ego vehicle at path coordinate ego_s. A positive longitudinal margin is applied along the path
+  // instead of extending the box straight ahead: it follows curves and does not reach beyond the end of the path, i.e.
+  // beyond a stop point the ego vehicle waits at. Negative margins shrink the box.
+  auto safety_boxes_at = [&](const OrientedBox2D& ego_box, double ego_s) {
+    std::vector<OrientedBox2D> safety_boxes = {expandBoxWithSafetyMargins(
+        ego_box, std::min(object_longitudinal_safety_distance_, 0.0), object_lateral_safety_distance_)};
+    if (object_longitudinal_safety_distance_ <= 0.0 || ego_path.size() < 2) return safety_boxes;
+
+    // Boxes ahead at most one vehicle length apart cover the margin without gaps.
+    const int n_ahead =
+        ego_data_.length > 0.0 ? static_cast<int>(std::ceil(object_longitudinal_safety_distance_ / ego_data_.length)) : 1;
+    for (int k = 1; k <= n_ahead; ++k) {
+      const double s_ahead = std::min(ego_s + object_longitudinal_safety_distance_ * k / n_ahead, ego_path.back().s);
+      if (s_ahead <= ego_s) break;
+      safety_boxes.push_back(expandBoxWithSafetyMargins(ego_box_at_s(s_ahead), 0.0, object_lateral_safety_distance_));
+    }
+    return safety_boxes;
+  };
+
+  // Returns the first safety box that overlaps the object box, if any.
+  auto overlapping_box = [](const std::vector<OrientedBox2D>& safety_boxes,
+                            const OrientedBox2D& object_box) -> std::optional<OrientedBox2D> {
+    for (const auto& safety_box : safety_boxes) {
+      if (overlaps(safety_box, object_box)) return safety_box;
+    }
+    return std::nullopt;
+  };
+
   const double check_dt = std::clamp(kObjectCollisionCheckDt, 0.01, dt_);
   const size_t last_segment_idx = ego_path.size() > 1 ? ego_path.size() - 2 : 0;
   double last_safe_t = 0.0;
@@ -202,8 +244,7 @@ std::optional<ConflictSample> SimplePlannerNode::firstConflict(const std::vector
     while (conflict_s - last_safe_s > 1e-6) {
       const double mid_t = 0.5 * (last_safe_t + conflict_t);
       const auto [mid_box, mid_s] = ego_sample_at(mid_t);
-      if (overlaps(expandBoxWithSafetyMargins(mid_box, object_longitudinal_safety_distance_, object_lateral_safety_distance_),
-                   object_box)) {
+      if (overlapping_box(safety_boxes_at(mid_box, mid_s), object_box)) {
         conflict_t = mid_t;
         conflict_s = mid_s;
       } else {
@@ -223,8 +264,7 @@ std::optional<ConflictSample> SimplePlannerNode::firstConflict(const std::vector
       const double ego_t =
           segment_start_t + (segment_end_t - segment_start_t) * static_cast<double>(step) / static_cast<double>(steps);
       const auto [ego_box, ego_s] = ego_sample_at(ego_t);
-      const OrientedBox2D ego_safety_box =
-          expandBoxWithSafetyMargins(ego_box, object_longitudinal_safety_distance_, object_lateral_safety_distance_);
+      const std::vector<OrientedBox2D> safety_boxes = safety_boxes_at(ego_box, ego_s);
 
       for (size_t trajectory_idx = 0; trajectory_idx < object_trajectories.size(); ++trajectory_idx) {
         const auto& object_trajectory = object_trajectories[trajectory_idx];
@@ -232,9 +272,10 @@ std::optional<ConflictSample> SimplePlannerNode::firstConflict(const std::vector
 
         if (object_trajectory.is_static) {
           const auto& object_sample = object_trajectory.samples.front();
-          if (overlaps(ego_safety_box, object_sample.box)) {
+          if (const auto safety_box = overlapping_box(safety_boxes, object_sample.box)) {
             refine_last_safe_s(ego_t, ego_s, object_sample.box);
-            return ConflictSample{object_trajectory.id, ego_box, object_sample.box, trajectory_idx, ego_t, last_safe_s};
+            return ConflictSample{object_trajectory.id, ego_box, *safety_box, object_sample.box,
+                                  trajectory_idx,       ego_t,   last_safe_s};
           }
           continue;
         }
@@ -256,9 +297,10 @@ std::optional<ConflictSample> SimplePlannerNode::firstConflict(const std::vector
             continue;
           }
 
-          if (overlaps(ego_safety_box, timed_object_sample.box)) {
+          if (const auto safety_box = overlapping_box(safety_boxes, timed_object_sample.box)) {
             refine_last_safe_s(ego_t, ego_s, timed_object_sample.box);
-            return ConflictSample{object_trajectory.id, ego_box, timed_object_sample.box, trajectory_idx, ego_t, last_safe_s};
+            return ConflictSample{object_trajectory.id, ego_box, *safety_box, timed_object_sample.box,
+                                  trajectory_idx,       ego_t,   last_safe_s};
           }
         }
       }

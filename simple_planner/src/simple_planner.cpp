@@ -100,7 +100,8 @@ SimplePlannerNode::SimplePlannerNode() : Node("simple_planner_node") {
   this->declareAndLoadParameter("min_prediction_probability", min_prediction_probability_,
                                 "Consider predictions with probability > this threshold; otherwise use the most likely one");
   this->declareAndLoadParameter("object_longitudinal_safety_distance", object_longitudinal_safety_distance_,
-                                "Longitudinal ego-box margin for object conflict detection; negative values shrink the box (m)",
+                                "Longitudinal ego-box margin for object conflict detection, applied along the path and not "
+                                "beyond its end; negative values shrink the box (m)",
                                 true, false, false, -20.0, 20.0, 0.1);
   this->declareAndLoadParameter("object_lateral_safety_distance", object_lateral_safety_distance_,
                                 "Lateral ego-box margin for object conflict detection; negative values shrink the box (m)", true,
