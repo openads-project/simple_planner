@@ -11,7 +11,7 @@ docker-ros:
       - remote: https://raw.githubusercontent.com/ika-rwth-aachen/docker-ros/main/.gitlab-ci/docker-ros.yml
     strategy: depend
   variables:
-    BASE_IMAGE: rwthika/ros2:jazzy
+    BASE_IMAGE: rwthika/ros2:jazzy-ros-base-v26.11b
     RMW_IMPLEMENTATION: rmw_zenoh_cpp
     TARGET: dev,run
     PLATFORM: arm64,amd64
