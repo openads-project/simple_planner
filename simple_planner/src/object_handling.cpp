@@ -175,6 +175,14 @@ std::optional<ConflictSample> SimplePlannerNode::firstConflict(const std::vector
   const auto& ego_offset_msg = ego_data_.state.reference_point.translation_to_geometric_center;
   const Eigen::Vector2d ego_center_offset(ego_offset_msg.x, ego_offset_msg.y);
 
+  auto path_yaw = [&](size_t next_idx) {
+    for (size_t i = next_idx; i > 0; --i) {
+      const Eigen::Vector2d heading = ego_path[i].position - ego_path[i - 1].position;
+      if (heading.squaredNorm() > 1e-9) return wrap_angle_rad(std::atan2(heading.y(), heading.x()));
+    }
+    return 0.0;
+  };
+
   // Interpolates the ego bounding box and path coordinate along the (time-equidistant) path at relative time ego_t.
   auto ego_sample_at = [&](double ego_t) -> std::pair<OrientedBox2D, double> {
     const size_t idx = std::min(static_cast<size_t>(std::floor(std::max(ego_t, 0.0) / dt_)), ego_path.size() - 1);
@@ -182,9 +190,7 @@ std::optional<ConflictSample> SimplePlannerNode::firstConflict(const std::vector
     const double segment_start_t = dt_ * static_cast<double>(idx);
     const double alpha = next_idx > idx ? std::clamp((ego_t - segment_start_t) / dt_, 0.0, 1.0) : 0.0;
     const Eigen::Vector2d position = ego_path[idx].position + alpha * (ego_path[next_idx].position - ego_path[idx].position);
-    Eigen::Vector2d heading = ego_path[next_idx].position - ego_path[idx].position;
-    if (heading.squaredNorm() < 1e-9 && idx > 0) heading = ego_path[idx].position - ego_path[idx - 1].position;
-    const double yaw = heading.squaredNorm() > 1e-9 ? wrap_angle_rad(std::atan2(heading.y(), heading.x())) : 0.0;
+    const double yaw = path_yaw(next_idx);
     const double s = ego_path[idx].s + alpha * (ego_path[next_idx].s - ego_path[idx].s);
     return {buildOrientedBox(position + rotate(ego_center_offset, yaw), yaw, ego_data_.length, ego_data_.width), s};
   };
@@ -198,9 +204,7 @@ std::optional<ConflictSample> SimplePlannerNode::firstConflict(const std::vector
     const double ds = ego_path[next_idx].s - ego_path[idx].s;
     const double alpha = ds > 1e-9 ? std::clamp((s - ego_path[idx].s) / ds, 0.0, 1.0) : 1.0;
     const Eigen::Vector2d position = ego_path[idx].position + alpha * (ego_path[next_idx].position - ego_path[idx].position);
-    Eigen::Vector2d heading = ego_path[next_idx].position - ego_path[idx].position;
-    if (heading.squaredNorm() < 1e-9 && idx > 0) heading = ego_path[idx].position - ego_path[idx - 1].position;
-    const double yaw = heading.squaredNorm() > 1e-9 ? wrap_angle_rad(std::atan2(heading.y(), heading.x())) : 0.0;
+    const double yaw = path_yaw(next_idx);
     return buildOrientedBox(position + rotate(ego_center_offset, yaw), yaw, ego_data_.length, ego_data_.width);
   };
 
