@@ -80,7 +80,7 @@ flowchart LR
 | `consider_objects` | `bool` | `true` | True: planner will consider perceived objects on the route; false: planner will ignore objects |
 | `ignore_objects_behind_ego` | `bool` | `true` | Exclude objects with reference-point x < 0 in vehicle_frame_id |
 | `min_prediction_probability` | `float` | `0.0` | Consider predictions with probability > this threshold; otherwise use the most likely one |
-| `object_longitudinal_safety_distance` | `float` | `1.5` | Longitudinal ego-box margin for object conflict detection, applied along the path (follows curves, not beyond a stop point); negative values shrink the box (m) |
+| `object_longitudinal_safety_distance` | `float` | `1.5` | Longitudinal ego-box margin for object conflict detection, applied along the path and not beyond its end; negative values shrink the box (m) |
 | `object_lateral_safety_distance` | `float` | `0.0` | Lateral ego-box margin for object conflict detection; negative values shrink the box (m) |
 | `object_interaction_time_window` | `float` | `0.5` | Maximum time offset for counting a spatial overlap as interaction (s) |
 | `object_velocity_reduction_step` | `float` | `0.1` | Velocity decrement per object-avoidance iteration (m/s) |
