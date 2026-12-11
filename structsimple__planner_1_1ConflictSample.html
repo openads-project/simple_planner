@@ -28,7 +28,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">simple_planner<span id="projectnumber">&#160;v1.5.0</span>
+   <div id="projectname">simple_planner<span id="projectnumber">&#160;v1.6.0</span>
    </div>
   </td>
  </tr>
@@ -112,12 +112,20 @@ Public Attributes</h2></td></tr>
 <tr class="separator:a45761430b001f7b21c92366217086bac"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a22262bc0c6d8d82a4aa98aab04a229b7" id="r_a22262bc0c6d8d82a4aa98aab04a229b7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structsimple__planner_1_1OrientedBox2D.html">OrientedBox2D</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a22262bc0c6d8d82a4aa98aab04a229b7">ego_box</a></td></tr>
 <tr class="separator:a22262bc0c6d8d82a4aa98aab04a229b7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7109891c2370fa856cab93680623a043" id="r_a7109891c2370fa856cab93680623a043"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structsimple__planner_1_1OrientedBox2D.html">OrientedBox2D</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7109891c2370fa856cab93680623a043">ego_safety_box</a></td></tr>
+<tr class="separator:a7109891c2370fa856cab93680623a043"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a75024f19650291b5339e2b49e5984f74" id="r_a75024f19650291b5339e2b49e5984f74"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structsimple__planner_1_1OrientedBox2D.html">OrientedBox2D</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a75024f19650291b5339e2b49e5984f74">object_box</a></td></tr>
 <tr class="separator:a75024f19650291b5339e2b49e5984f74"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8e0efa8659b22a265976cf2624bcca86" id="r_a8e0efa8659b22a265976cf2624bcca86"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8e0efa8659b22a265976cf2624bcca86">trajectory_idx</a> = 0</td></tr>
+<tr class="separator:a8e0efa8659b22a265976cf2624bcca86"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af00321b78265ef3393d115fd3c4339ef" id="r_af00321b78265ef3393d115fd3c4339ef"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af00321b78265ef3393d115fd3c4339ef">t</a> = 0.0</td></tr>
+<tr class="separator:af00321b78265ef3393d115fd3c4339ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7617b7f74575c1124b0cd734f87ab950" id="r_a7617b7f74575c1124b0cd734f87ab950"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7617b7f74575c1124b0cd734f87ab950">last_safe_s</a> = 0.0</td></tr>
+<tr class="separator:a7617b7f74575c1124b0cd734f87ab950"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock">
-<p class="definition">Definition at line <a class="el" href="object__geometry_8hpp_source.html#l00053">53</a> of file <a class="el" href="object__geometry_8hpp_source.html">object_geometry.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="object__geometry_8hpp_source.html#l00055">55</a> of file <a class="el" href="object__geometry_8hpp_source.html">object_geometry.hpp</a>.</p>
 </div><h2 class="groupheader">Member Data Documentation</h2>
 <a id="a22262bc0c6d8d82a4aa98aab04a229b7" name="a22262bc0c6d8d82a4aa98aab04a229b7"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a22262bc0c6d8d82a4aa98aab04a229b7">&#9670;&#160;</a></span>ego_box</h2>
@@ -131,7 +139,39 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="object__geometry_8hpp_source.html#l00055">55</a> of file <a class="el" href="object__geometry_8hpp_source.html">object_geometry.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="object__geometry_8hpp_source.html#l00057">57</a> of file <a class="el" href="object__geometry_8hpp_source.html">object_geometry.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a7109891c2370fa856cab93680623a043" name="a7109891c2370fa856cab93680623a043"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7109891c2370fa856cab93680623a043">&#9670;&#160;</a></span>ego_safety_box</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structsimple__planner_1_1OrientedBox2D.html">OrientedBox2D</a> simple_planner::ConflictSample::ego_safety_box</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="object__geometry_8hpp_source.html#l00058">58</a> of file <a class="el" href="object__geometry_8hpp_source.html">object_geometry.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a7617b7f74575c1124b0cd734f87ab950" name="a7617b7f74575c1124b0cd734f87ab950"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7617b7f74575c1124b0cd734f87ab950">&#9670;&#160;</a></span>last_safe_s</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double simple_planner::ConflictSample::last_safe_s = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="object__geometry_8hpp_source.html#l00062">62</a> of file <a class="el" href="object__geometry_8hpp_source.html">object_geometry.hpp</a>.</p>
 
 </div>
 </div>
@@ -147,7 +187,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="object__geometry_8hpp_source.html#l00056">56</a> of file <a class="el" href="object__geometry_8hpp_source.html">object_geometry.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="object__geometry_8hpp_source.html#l00059">59</a> of file <a class="el" href="object__geometry_8hpp_source.html">object_geometry.hpp</a>.</p>
 
 </div>
 </div>
@@ -163,7 +203,39 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="object__geometry_8hpp_source.html#l00054">54</a> of file <a class="el" href="object__geometry_8hpp_source.html">object_geometry.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="object__geometry_8hpp_source.html#l00056">56</a> of file <a class="el" href="object__geometry_8hpp_source.html">object_geometry.hpp</a>.</p>
+
+</div>
+</div>
+<a id="af00321b78265ef3393d115fd3c4339ef" name="af00321b78265ef3393d115fd3c4339ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af00321b78265ef3393d115fd3c4339ef">&#9670;&#160;</a></span>t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double simple_planner::ConflictSample::t = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="object__geometry_8hpp_source.html#l00061">61</a> of file <a class="el" href="object__geometry_8hpp_source.html">object_geometry.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a8e0efa8659b22a265976cf2624bcca86" name="a8e0efa8659b22a265976cf2624bcca86"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e0efa8659b22a265976cf2624bcca86">&#9670;&#160;</a></span>trajectory_idx</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t simple_planner::ConflictSample::trajectory_idx = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="object__geometry_8hpp_source.html#l00060">60</a> of file <a class="el" href="object__geometry_8hpp_source.html">object_geometry.hpp</a>.</p>
 
 </div>
 </div>

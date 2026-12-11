@@ -28,7 +28,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">simple_planner<span id="projectnumber">&#160;v1.5.0</span>
+   <div id="projectname">simple_planner<span id="projectnumber">&#160;v1.6.0</span>
    </div>
   </td>
  </tr>
@@ -111,7 +111,7 @@ $(function(){initNavTree('index.html',''); initResizable(true); });
 <li><b>Regulatory-element handling</b>: stops at relevant traffic lights, stop signs, and yield signs with configurable stop-line offsets and state prediction support.</li>
 <li><b>Grid-map handling</b>: stops before occupied occupancy-grid cells when grid-map constraints are enabled.</li>
 <li><b>Lane changes and indicators</b>: inserts simple lane-change transitions and trigger turn-signal or hazard-light services based on route semantics.</li>
-<li><b>Object-aware speed handling</b>: checks perceived objects and predictions against the ego trajectory and applies a conservative speed cap when conflicts are detected.</li>
+<li><b>Object-aware speed handling</b>: checks perceived objects and predictions against the ego trajectory; stops in front of conflicts with slow objects like at a stop line and applies a conservative speed cap for conflicts with all other objects.</li>
 </ul>
 <p>The ROS 2 node uses the open-source ROS 2 message definitions <a href="https://github.com/ika-rwth-aachen/perception_interfaces">perception_interfaces</a> and <a href="https://github.com/ika-rwth-aachen/planning_interfaces">planning_interfaces</a> for its in- and outputs, making it straightforward to integrate into larger ROS 2-based automated-driving systems.</p>
 <p align="center"></p>

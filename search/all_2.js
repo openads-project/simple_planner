@@ -12,5 +12,6 @@ var searchData=
   ['consider_5fstop_5fsigns_5f_9',['consider_stop_signs_',['../classsimple__planner_1_1SimplePlannerNode.html#af8d234a9faa612a10198d65d354c0cdc',1,'simple_planner::SimplePlannerNode']]],
   ['consider_5ftraffic_5flights_5f_10',['consider_traffic_lights_',['../classsimple__planner_1_1SimplePlannerNode.html#a14b3ccf0aa762860583767c88c828385',1,'simple_planner::SimplePlannerNode']]],
   ['consider_5fyield_5fsigns_5f_11',['consider_yield_signs_',['../classsimple__planner_1_1SimplePlannerNode.html#a1859cc580d2bd17d691ea7e2c9e439e6',1,'simple_planner::SimplePlannerNode']]],
-  ['createtrajectory_12',['createTrajectory',['../classsimple__planner_1_1SimplePlannerNode.html#ae0c32a387fb7c1fabcd64e4c3f3cdce4',1,'simple_planner::SimplePlannerNode']]]
+  ['createtrajectory_12',['createTrajectory',['../classsimple__planner_1_1SimplePlannerNode.html#ae0c32a387fb7c1fabcd64e4c3f3cdce4',1,'simple_planner::SimplePlannerNode']]],
+  ['current_13',['current',['../structsimple__planner_1_1ObjectTrajectory.html#ab58e9bb947f92b86734fa8ea001fe51d',1,'simple_planner::ObjectTrajectory']]]
 ];

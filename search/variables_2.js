@@ -7,5 +7,6 @@ var searchData=
   ['consider_5fout_5fof_5fgrid_5f_4',['consider_out_of_grid_',['../classsimple__planner_1_1SimplePlannerNode.html#a7eb43a5a12eb0384e741ea021c173489',1,'simple_planner::SimplePlannerNode']]],
   ['consider_5fstop_5fsigns_5f_5',['consider_stop_signs_',['../classsimple__planner_1_1SimplePlannerNode.html#af8d234a9faa612a10198d65d354c0cdc',1,'simple_planner::SimplePlannerNode']]],
   ['consider_5ftraffic_5flights_5f_6',['consider_traffic_lights_',['../classsimple__planner_1_1SimplePlannerNode.html#a14b3ccf0aa762860583767c88c828385',1,'simple_planner::SimplePlannerNode']]],
-  ['consider_5fyield_5fsigns_5f_7',['consider_yield_signs_',['../classsimple__planner_1_1SimplePlannerNode.html#a1859cc580d2bd17d691ea7e2c9e439e6',1,'simple_planner::SimplePlannerNode']]]
+  ['consider_5fyield_5fsigns_5f_7',['consider_yield_signs_',['../classsimple__planner_1_1SimplePlannerNode.html#a1859cc580d2bd17d691ea7e2c9e439e6',1,'simple_planner::SimplePlannerNode']]],
+  ['current_8',['current',['../structsimple__planner_1_1ObjectTrajectory.html#ab58e9bb947f92b86734fa8ea001fe51d',1,'simple_planner::ObjectTrajectory']]]
 ];

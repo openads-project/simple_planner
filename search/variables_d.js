@@ -12,10 +12,11 @@ var searchData=
   ['object_5flist_5ftopic_5fdiagnostic_5fconfig_5f_9',['object_list_topic_diagnostic_config_',['../classsimple__planner_1_1SimplePlannerNode.html#a7ab7a2f8fa94ebcf28d92a33f46dee07',1,'simple_planner::SimplePlannerNode']]],
   ['object_5flongitudinal_5fsafety_5fdistance_5f_10',['object_longitudinal_safety_distance_',['../classsimple__planner_1_1SimplePlannerNode.html#adf7d0eff20f254d3eb228a7f1ba26ddd',1,'simple_planner::SimplePlannerNode']]],
   ['object_5fstandstill_5fspeed_5fthreshold_5f_11',['object_standstill_speed_threshold_',['../classsimple__planner_1_1SimplePlannerNode.html#a1e8236ed85d50b12266093a4116fc1f8',1,'simple_planner::SimplePlannerNode']]],
-  ['object_5ftimeout_5f_12',['object_timeout_',['../classsimple__planner_1_1SimplePlannerNode.html#a54df61f7e78a9837a3162299628e42cb',1,'simple_planner::SimplePlannerNode']]],
-  ['object_5fvelocity_5freduction_5fstep_5f_13',['object_velocity_reduction_step_',['../classsimple__planner_1_1SimplePlannerNode.html#a5bee838283b41e3c9ca09bfe9853384b',1,'simple_planner::SimplePlannerNode']]],
-  ['object_5fvelocity_5frelease_5fhysteresis_5fcycles_5f_14',['object_velocity_release_hysteresis_cycles_',['../classsimple__planner_1_1SimplePlannerNode.html#a096bc0b3ac1b8da0211d3013f3773e6a',1,'simple_planner::SimplePlannerNode']]],
-  ['object_5fvelocity_5frelease_5fstep_5f_15',['object_velocity_release_step_',['../classsimple__planner_1_1SimplePlannerNode.html#a156123e02d74a28ae8978b153f76e9ba',1,'simple_planner::SimplePlannerNode']]],
-  ['offset_5fto_5fstop_5fline_16',['offset_to_stop_line',['../structsimple__planner_1_1SimplePlannerNode_1_1FollowRoutePlan.html#a9b6e4e7b0b215e06bea1585f91d15a1d',1,'simple_planner::SimplePlannerNode::FollowRoutePlan']]],
-  ['offset_5fto_5fstop_5fline_5f_17',['offset_to_stop_line_',['../classsimple__planner_1_1SimplePlannerNode.html#a4c06bfa82b83d347328d1f7eb0ddd901',1,'simple_planner::SimplePlannerNode']]]
+  ['object_5fstop_5fspeed_5fthreshold_5f_12',['object_stop_speed_threshold_',['../classsimple__planner_1_1SimplePlannerNode.html#ad44ddf7aa5cb7c813b2afbac720a781c',1,'simple_planner::SimplePlannerNode']]],
+  ['object_5ftimeout_5f_13',['object_timeout_',['../classsimple__planner_1_1SimplePlannerNode.html#a54df61f7e78a9837a3162299628e42cb',1,'simple_planner::SimplePlannerNode']]],
+  ['object_5fvelocity_5freduction_5fstep_5f_14',['object_velocity_reduction_step_',['../classsimple__planner_1_1SimplePlannerNode.html#a5bee838283b41e3c9ca09bfe9853384b',1,'simple_planner::SimplePlannerNode']]],
+  ['object_5fvelocity_5frelease_5fhysteresis_5fcycles_5f_15',['object_velocity_release_hysteresis_cycles_',['../classsimple__planner_1_1SimplePlannerNode.html#a096bc0b3ac1b8da0211d3013f3773e6a',1,'simple_planner::SimplePlannerNode']]],
+  ['object_5fvelocity_5frelease_5fstep_5f_16',['object_velocity_release_step_',['../classsimple__planner_1_1SimplePlannerNode.html#a156123e02d74a28ae8978b153f76e9ba',1,'simple_planner::SimplePlannerNode']]],
+  ['offset_5fto_5fstop_5fline_17',['offset_to_stop_line',['../structsimple__planner_1_1SimplePlannerNode_1_1FollowRoutePlan.html#a9b6e4e7b0b215e06bea1585f91d15a1d',1,'simple_planner::SimplePlannerNode::FollowRoutePlan']]],
+  ['offset_5fto_5fstop_5fline_5f_18',['offset_to_stop_line_',['../classsimple__planner_1_1SimplePlannerNode.html#a4c06bfa82b83d347328d1f7eb0ddd901',1,'simple_planner::SimplePlannerNode']]]
 ];

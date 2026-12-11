@@ -7,9 +7,10 @@ var searchData=
   ['plannerstatetostring_4',['plannerStateToString',['../classsimple__planner_1_1SimplePlannerNode.html#a8361fe905c78cddd0d273dc044d76f1c',1,'simple_planner::SimplePlannerNode']]],
   ['points_5',['points',['../structsimple__planner_1_1SimplePath.html#a736c5a55e50e026e760615f1693aa331',1,'simple_planner::SimplePath']]],
   ['position_6',['position',['../structsimple__planner_1_1SimplePathPoint.html#aad2d60001d00acd68bed593ac27b5843',1,'simple_planner::SimplePathPoint']]],
-  ['pub_5f_7',['pub_',['../classsimple__planner_1_1SimplePlannerNode.html#a274821758a8ba13355d3dd9fb4b30af1',1,'simple_planner::SimplePlannerNode']]],
-  ['publish_5fobject_5finteraction_5fmarkers_5f_8',['publish_object_interaction_markers_',['../classsimple__planner_1_1SimplePlannerNode.html#ab55c67ede18d157afa515de09b76d026',1,'simple_planner::SimplePlannerNode']]],
-  ['publish_5ftimer_5f_9',['publish_timer_',['../classsimple__planner_1_1SimplePlannerNode.html#aa6fabaed5ee690f82d57f8736f39af38',1,'simple_planner::SimplePlannerNode']]],
-  ['publishobjectinteractionmarkers_10',['publishObjectInteractionMarkers',['../classsimple__planner_1_1SimplePlannerNode.html#a7b0d40a3eb7cb3ae22fd64510204c444',1,'simple_planner::SimplePlannerNode']]],
-  ['publishtimercallback_11',['publishTimerCallback',['../classsimple__planner_1_1SimplePlannerNode.html#a56b3cb6d86f128f5dfe6e0a9bdee6b99',1,'simple_planner::SimplePlannerNode']]]
+  ['projectontopaths_7',['projectOntoPathS',['../classsimple__planner_1_1SimplePlannerNode.html#a719b62c207682dcc23c151dbc0c96d9e',1,'simple_planner::SimplePlannerNode']]],
+  ['pub_5f_8',['pub_',['../classsimple__planner_1_1SimplePlannerNode.html#a274821758a8ba13355d3dd9fb4b30af1',1,'simple_planner::SimplePlannerNode']]],
+  ['publish_5fobject_5finteraction_5fmarkers_5f_9',['publish_object_interaction_markers_',['../classsimple__planner_1_1SimplePlannerNode.html#ab55c67ede18d157afa515de09b76d026',1,'simple_planner::SimplePlannerNode']]],
+  ['publish_5ftimer_5f_10',['publish_timer_',['../classsimple__planner_1_1SimplePlannerNode.html#aa6fabaed5ee690f82d57f8736f39af38',1,'simple_planner::SimplePlannerNode']]],
+  ['publishobjectinteractionmarkers_11',['publishObjectInteractionMarkers',['../classsimple__planner_1_1SimplePlannerNode.html#a7b0d40a3eb7cb3ae22fd64510204c444',1,'simple_planner::SimplePlannerNode']]],
+  ['publishtimercallback_12',['publishTimerCallback',['../classsimple__planner_1_1SimplePlannerNode.html#a56b3cb6d86f128f5dfe6e0a9bdee6b99',1,'simple_planner::SimplePlannerNode']]]
 ];

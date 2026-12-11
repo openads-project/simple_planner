@@ -28,7 +28,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">simple_planner<span id="projectnumber">&#160;v1.5.0</span>
+   <div id="projectname">simple_planner<span id="projectnumber">&#160;v1.6.0</span>
    </div>
   </td>
  </tr>
@@ -108,6 +108,7 @@ $(function(){initNavTree('simple__planner_8cpp.html',''); initResizable(true); }
 <code>#include &lt;chrono&gt;</code><br />
 <code>#include &lt;cmath&gt;</code><br />
 <code>#include &lt;functional&gt;</code><br />
+<code>#include &lt;limits&gt;</code><br />
 <code>#include &lt;optional&gt;</code><br />
 <code>#include &lt;sstream&gt;</code><br />
 <code>#include &lt;thread&gt;</code><br />
@@ -162,14 +163,14 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Process exit code. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="simple__planner_8cpp_source.html#l01258">1258</a> of file <a class="el" href="simple__planner_8cpp_source.html">simple_planner.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno"> 1258</span>                                 {</div>
-<div class="line"><span class="lineno"> 1259</span>  rclcpp::init(argc, argv);</div>
-<div class="line"><span class="lineno"> 1260</span>  rclcpp::spin(std::make_shared&lt;simple_planner::SimplePlannerNode&gt;());</div>
-<div class="line"><span class="lineno"> 1261</span>  rclcpp::shutdown();</div>
-<div class="line"><span class="lineno"> 1262</span> </div>
-<div class="line"><span class="lineno"> 1263</span>  <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno"> 1264</span>}</div>
+<p class="definition">Definition at line <a class="el" href="simple__planner_8cpp_source.html#l01312">1312</a> of file <a class="el" href="simple__planner_8cpp_source.html">simple_planner.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno"> 1312</span>                                 {</div>
+<div class="line"><span class="lineno"> 1313</span>  rclcpp::init(argc, argv);</div>
+<div class="line"><span class="lineno"> 1314</span>  rclcpp::spin(std::make_shared&lt;simple_planner::SimplePlannerNode&gt;());</div>
+<div class="line"><span class="lineno"> 1315</span>  rclcpp::shutdown();</div>
+<div class="line"><span class="lineno"> 1316</span> </div>
+<div class="line"><span class="lineno"> 1317</span>  <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno"> 1318</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
