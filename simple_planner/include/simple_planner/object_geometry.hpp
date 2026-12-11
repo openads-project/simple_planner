@@ -55,6 +55,7 @@ struct ObjectTrajectory {
 struct ConflictSample {
   uint64_t object_id = 0;
   OrientedBox2D ego_box;
+  OrientedBox2D ego_safety_box;  // ego box with safety margins that overlaps the object box (possibly ahead along the path)
   OrientedBox2D object_box;
   size_t trajectory_idx = 0;  // index of the conflicting object trajectory
   double t = 0.0;             // relative ego time of the conflict
