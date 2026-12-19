@@ -31,6 +31,7 @@ namespace simple_planner {
  *
  */
 SimplePlannerNode::SimplePlannerNode() : Node("simple_planner_node") {
+  // no step for ranges that include 0: rclcpp's step check rejects 0.0 on arm64 due to FMA rounding
   this->declareAndLoadParameter("vehicle_frame_id", vehicle_frame_id_,
                                 "Frame ID of local vehicle frame in which the trajectory is planned");
   this->declareAndLoadParameter("trajectory_frame_id", trajectory_frame_id_, "Frame ID of published reference trajectory");
@@ -74,10 +75,10 @@ SimplePlannerNode::SimplePlannerNode() : Node("simple_planner_node") {
   this->declareAndLoadParameter("grid_longitudinal_safety_distance", grid_longitudinal_safety_distance_,
                                 "Longitudinal ego-box margin for occupied-cell collision checks; negative values shrink the box "
                                 "(m)",
-                                true, false, false, -20.0, 20.0, 0.1);
+                                true, false, false, -20.0, 20.0);
   this->declareAndLoadParameter("grid_lateral_safety_distance", grid_lateral_safety_distance_,
                                 "Lateral ego-box margin for occupied-cell collision checks; negative values shrink the box (m)",
-                                true, false, false, -10.0, 10.0, 0.1);
+                                true, false, false, -10.0, 10.0);
   this->declareAndLoadParameter("consider_traffic_lights", consider_traffic_lights_,
                                 "True: planner will consider traffic lights; false: planner will ignore traffic lights");
   this->declareAndLoadParameter("consider_stop_signs", consider_stop_signs_,
@@ -102,10 +103,10 @@ SimplePlannerNode::SimplePlannerNode() : Node("simple_planner_node") {
   this->declareAndLoadParameter("object_longitudinal_safety_distance", object_longitudinal_safety_distance_,
                                 "Longitudinal ego-box margin for object conflict detection, applied along the path and not "
                                 "beyond its end; negative values shrink the box (m)",
-                                true, false, false, -20.0, 20.0, 0.1);
+                                true, false, false, -20.0, 20.0);
   this->declareAndLoadParameter("object_lateral_safety_distance", object_lateral_safety_distance_,
                                 "Lateral ego-box margin for object conflict detection; negative values shrink the box (m)", true,
-                                false, false, -10.0, 10.0, 0.1);
+                                false, false, -10.0, 10.0);
   this->declareAndLoadParameter("object_interaction_time_window", object_interaction_time_window_,
                                 "Maximum time offset for counting a spatial overlap as interaction (s)");
   this->declareAndLoadParameter("object_velocity_reduction_step", object_velocity_reduction_step_,
